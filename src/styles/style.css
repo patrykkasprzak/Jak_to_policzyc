@@ -506,3 +506,142 @@ footer a:hover {
 .example-text {
     margin: 5px 0 12px;
 }
+
+.topic-filter {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.topic-filter h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.filter-search {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: var(--white);
+    color: var(--text-color);
+}
+
+.filter-count {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.no-results {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--white);
+    border-radius: 8px;
+}
+
+body.dark-theme .filter-search {
+    border-color: #444444;
+}
+
+.theory-content {
+    max-width: 840px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.game-instructions ul {
+    padding-left: 22px;
+    margin: 8px 0 10px;
+}
+
+.topic-section,
+.subject-section {
+    scroll-margin-top: 90px;
+}
+
+code {
+    word-break: break-all;
+}
+
+@media (max-width: 768px) {
+    .theory-content {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    .topic-section {
+        padding: 15px;
+        margin-bottom: 25px;
+    }
+
+    .formula-box {
+        font-size: 0.95rem;
+        overflow-x: auto;
+    }
+
+    .main-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .topic-section,
+    .subject-section {
+        scroll-margin-top: 150px;
+    }
+
+    .filter-search {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .btn-top,
+    #theme-toggle {
+        font-size: 0.8rem;
+        padding: 6px 8px;
+    }
+
+    .equation-display {
+        font-size: 1.5rem;
+    }
+
+    .checkbox-group {
+        gap: 10px;
+    }
+}

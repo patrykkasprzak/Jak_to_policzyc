@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-function AccordionItem({ title, href, buttonClass = 'accordion-btn', className = '', children }) {
+function AccordionItem({ title, href, onLinkClick, buttonClass = 'accordion-btn', className = '', children }) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
     <li className={className}>
       <div className="accordion-header">
         {href ? (
-          <a href={href} className="subject-link">{title}</a>
+          <a href={href} className="subject-link" onClick={onLinkClick}>{title}</a>
         ) : (
           <span className="subject-link">{title}</span>
         )}

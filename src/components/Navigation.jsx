@@ -1,7 +1,7 @@
 import AccordionItem from './AccordionItem.jsx'
 import { LEVELS } from '../data/topics.jsx'
 
-function Navigation({ subjects }) {
+function Navigation({ subjects, onNavigate }) {
   return (
     <nav className="theory-nav" aria-label="Menu teorii">
       <ul className="accordion-menu">
@@ -12,6 +12,7 @@ function Navigation({ subjects }) {
                 key={subject.id}
                 title={subject.name}
                 href={`#${subject.id}`}
+                onLinkClick={(e) => onNavigate(e, subject.id)}
                 className="accordion-item subject-item"
               >
                 <ul className="level-list">
@@ -23,7 +24,9 @@ function Navigation({ subjects }) {
                         <ul className="topic-list show">
                           {topics.map((topic) => (
                             <li key={topic.id}>
-                              <a href={`#${topic.id}`}>{topic.navTitle}</a>
+                              <a href={`#${topic.id}`} onClick={(e) => onNavigate(e, topic.id)}>
+                                {topic.navTitle}
+                              </a>
                             </li>
                           ))}
                         </ul>
