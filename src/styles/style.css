@@ -502,3 +502,7 @@ footer a:hover {
 #lightbox-close:hover {
     color: var(--accent-color);
 }
+
+.example-text {
+    margin: 5px 0 12px;
+}
