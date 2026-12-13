@@ -1,4 +1,8 @@
+import { useState } from 'react'
+
 function AccordionItem({ title, href, buttonClass = 'accordion-btn', className = '', children }) {
+  const [isOpen, setIsOpen] = useState(false)
+
   return (
     <li className={className}>
       <div className="accordion-header">
@@ -7,9 +11,14 @@ function AccordionItem({ title, href, buttonClass = 'accordion-btn', className =
         ) : (
           <span className="subject-link">{title}</span>
         )}
-        <button className={buttonClass} aria-label={`Rozwiń: ${title}`}></button>
+        <button
+          className={`${buttonClass} ${isOpen ? 'active' : ''}`}
+          aria-label={`${isOpen ? 'Zwiń' : 'Rozwiń'}: ${title}`}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+        ></button>
       </div>
-      <div className="accordion-content">{children}</div>
+      <div className={`accordion-content ${isOpen ? 'show' : ''}`}>{children}</div>
     </li>
   )
 }
